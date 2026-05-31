@@ -61,6 +61,7 @@
             border-radius: 45% 55% 60% 40% / 40% 50% 60% 50%;
             filter: blur(80px) saturate(1.1);
             animation: blobMove 24s ease-in-out infinite alternate, blobHue 40s linear infinite;
+            will-change: transform, filter;
         }
 
         @keyframes blobMove {
@@ -202,8 +203,27 @@
                 border-radius: 16px;
             }
             h1 { font-size: 2rem; }
-            .button-grid { flex-direction: column; align-items: center; }
-            .button-grid .btn { width: 100%; max-width: 100%; }
+            .button-grid {
+                flex-direction: row;
+                align-items: center;
+                justify-content: center;
+            }
+            .button-grid .btn {
+                flex: 0 1 160px;
+                max-width: 200px;
+            }
+            .glass-panel {
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
+            }
+            .blob {
+                width: 85vw;
+                height: 85vw;
+                max-width: 520px;
+                max-height: 520px;
+                filter: blur(45px) saturate(1.05);
+                animation: blobMove 36s ease-in-out infinite alternate;
+            }
         }
     </style>
 </head>
