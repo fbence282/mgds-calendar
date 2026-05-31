@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Osztálynaptár - Csatlakozás</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-color: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Onest', system-ui, -apple-system, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            background-color: #050505;
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Floating blob in the center */
+        .blob-container {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .blob {
+            position: absolute;
+            width: 70vw;
+            height: 70vw;
+            max-width: 900px;
+            max-height: 900px;
+            background: radial-gradient(circle at 45% 45%, rgba(120, 150, 255, 0.55) 0%, rgba(70, 90, 200, 0.5) 30%, rgba(20, 25, 40, 0.25) 58%, rgba(0, 0, 0, 0) 75%);
+            border-radius: 45% 55% 60% 40% / 40% 50% 60% 50%;
+            filter: blur(80px) saturate(1.1);
+            animation: blobMove 24s ease-in-out infinite alternate, blobHue 40s linear infinite;
+        }
+
+        @keyframes blobMove {
+            0% { transform: scale(0.9) translate(-8%, 6%) rotate(0deg); }
+            25% { transform: scale(1.03) translate(10%, -6%) rotate(70deg); }
+            50% { transform: scale(0.95) translate(-12%, -10%) rotate(140deg); }
+            75% { transform: scale(1.08) translate(8%, 12%) rotate(230deg); }
+            100% { transform: scale(1.0) translate(12%, -4%) rotate(320deg); }
+        }
+
+        @keyframes blobHue {
+            0% { filter: blur(80px) saturate(1.1) hue-rotate(0deg); }
+            50% { filter: blur(80px) saturate(1.2) hue-rotate(18deg); }
+            100% { filter: blur(80px) saturate(1.1) hue-rotate(0deg); }
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            z-index: 1; /* Keeps content above floating circles */
+        }
+
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .glass-panel:hover {
+            transform: translateY(-2px);
+        }
+
+        h1, h2, h3 {
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .description {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            font-weight: 300;
+        }
+
+        .button-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .button-grid .btn {
+            flex: 1 1 160px;
+            max-width: 250px;
+        }
+
+        .seminar-grid .btn {
+            flex: 1 1 130px;
+            max-width: 200px;
+        }
+
+        .btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 0.8rem 1rem;
+            border-radius: 12px;
+            color: #fff;
+            font-weight: 500;
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 55px;
+        }
+
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: scale(1.03);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary {
+            background: rgba(138, 43, 226, 0.35);
+            font-size: 1.2rem;
+            font-weight: 600;
+            padding: 1.2rem;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 16px;
+            box-shadow: 0 0 20px rgba(138, 43, 226, 0.2);
+        }
+        
+        .btn-primary:hover {
+            background: rgba(138, 43, 226, 0.5);
+        }
+
+        .primary-section {
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.08);
+        }
+        
+        .category-section {
+            margin-top: 1.5rem;
+        }
+
+        .category-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 0.5rem;
+        }
+
+        @media (max-width: 600px) {
+            .glass-panel {
+                padding: 1.5rem;
+                border-radius: 16px;
+            }
+            h1 { font-size: 2rem; }
+            .button-grid { flex-direction: column; align-items: center; }
+            .button-grid .btn { width: 100%; max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="blob-container">
+        <div class="blob"></div>
+    </div>
+
+    <div class="container">
+        <div style="text-align: center; margin-top: 3rem;">
+            <h1>📅 Közös doli-naptár → Csatlakozás</h1>
+            <p class="description">Készítettem egy naptárat (GroupCal), amellyel az egész osztály tudja, milyen dolik várhatóak.<br><strong>Mindenki kontributálhat</strong> akárhova. Te csak azt fogod látni, ahova tényleg jársz.</p>
+        </div>
+
+        <div class="glass-panel primary-section">
+            <h2>① Közös naptár - nem osztott órák</h2>
+            <p style="text-align: center; margin-bottom: 1.2rem; font-size: 1.05rem;">
+                Légyszi, <strong>lépj be ebbe először</strong>, mielőtt lejjebb görgetnél!<br>Ide fogjuk rakni azokat az órákat, amikre mindenki jár, és amik nem osztottak csoportokra.
+            </p>
+            <div style="display: flex; justify-content: center;">
+                <!-- Közös naptár: Csatlakozás (Felosztás nélküli órák) -->
+                <a href="https://link.groupcal.app/H9K3PK" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%; max-width: 400px;">Csatlakozás</a>
+            </div>
+        </div>
+
+        <div class="glass-panel">
+            <h2>② Csoportokra bontott órák</h2>
+            <p style="text-align: center; margin-bottom: 1.2rem; font-size: 1.05rem;">
+                Válogass! Kattints azokra a csoportokra, ahova <strong>te</strong> jársz.
+            </p>
+            <div class="category-section">
+                <div class="category-title">Angol</div>
+                <div class="button-grid">
+                    <!-- Angol: SzaCsi -->
+                    <a href="https://link.groupcal.app/TCB63X" target="_blank" rel="noopener noreferrer" class="btn">SzaCsi</a>
+                    <!-- Angol: Andrejkovics -->
+                    <a href="https://link.groupcal.app/Z73EYJ" target="_blank" rel="noopener noreferrer" class="btn">Andrejkovics</a>
+                    <!-- Angol: Ugróczky -->
+                    <a href="https://link.groupcal.app/8ZYJ8D" target="_blank" rel="noopener noreferrer" class="btn">Ugróczky</a>
+                </div>
+            </div>
+
+            <div class="category-section">
+                <div class="category-title">Szlovák</div>
+                <div class="button-grid">
+                    <!-- Szlovák: Fónod -->
+                    <a href="https://link.groupcal.app/M35Z4N" target="_blank" rel="noopener noreferrer" class="btn">Fónod</a>
+                    <!-- Szlovák: Both Laci -->
+                    <a href="https://link.groupcal.app/ABVTZU" target="_blank" rel="noopener noreferrer" class="btn">Both Laci</a>
+                </div>
+            </div>
+
+            <div class="category-section">
+                <div class="category-title">Matematika</div>
+                <div class="button-grid">
+                    <!-- Matematika: Penzinger -->
+                    <a href="https://link.groupcal.app/URQS2H" target="_blank" rel="noopener noreferrer" class="btn">Penzinger</a>
+                    <!-- Matematika: M. Veronika -->
+                    <a href="https://link.groupcal.app/R9B34H" target="_blank" rel="noopener noreferrer" class="btn">M. Veronika</a>
+                </div>
+            </div>
+
+            <div class="category-section">
+                <div class="category-title">Második idegen nyelv</div>
+                <div class="button-grid">
+                    <!-- Második idegen nyelv: Spanyol -->
+                    <a href="https://link.groupcal.app/TJN02Z" target="_blank" rel="noopener noreferrer" class="btn">Spanyol</a>
+                    <!-- Második idegen nyelv: Német -->
+                    <a href="https://link.groupcal.app/P3OW04" target="_blank" rel="noopener noreferrer" class="btn">Német</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-panel">
+            <h2>③ Szemináriumok</h2>
+            <p style="text-align: center; margin-bottom: 1.5rem; font-size: 0.95rem;">
+                Kattints egyenként azokra a szeminárokra, amikre jársz!
+            </p>
+            <div class="button-grid seminar-grid">
+                <!-- Szeminár: Fizika -->
+                <a href="https://link.groupcal.app/A0QZXZ" target="_blank" rel="noopener noreferrer" class="btn">Fizika</a>
+                <!-- Szeminár: Polgári -->
+                <a href="https://link.groupcal.app/C99VAL" target="_blank" rel="noopener noreferrer" class="btn">Polgári</a>
+                <!-- Szeminár: Angol -->
+                <a href="https://link.groupcal.app/L6KR5C" target="_blank" rel="noopener noreferrer" class="btn">Angol</a>
+                <!-- Szeminár: Matek -->
+                <a href="https://link.groupcal.app/AHOYKW" target="_blank" rel="noopener noreferrer" class="btn">Matek</a>
+                <!-- Szeminár: Biológia -->
+                <a href="https://link.groupcal.app/89YF6A" target="_blank" rel="noopener noreferrer" class="btn">Biológia</a>
+                <!-- Szeminár: Történelem -->
+                <a href="https://link.groupcal.app/XG45KT" target="_blank" rel="noopener noreferrer" class="btn">Történelem</a>
+                <!-- Szeminár: Kémia -->
+                <a href="https://link.groupcal.app/JS4N6J" target="_blank" rel="noopener noreferrer" class="btn">Kémia</a>
+                <!-- Szeminár: Informatika -->
+                <a href="https://link.groupcal.app/FPK5QU" target="_blank" rel="noopener noreferrer" class="btn">Informatika</a>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
